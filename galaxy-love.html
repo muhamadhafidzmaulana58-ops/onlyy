@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Only For U</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+overflow:hidden;
+font-family:sans-serif;
+color:white;
+text-align:center;
+height:100vh;
+}
+
+/* tombol */
+
+#start{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+padding:20px 40px;
+font-size:22px;
+background:#ff4da6;
+color:white;
+border:none;
+border-radius:15px;
+box-shadow:0 0 25px #ff4da6;
+cursor:pointer;
+}
+
+/* teks utama */
+
+h1{
+position:absolute;
+top:15%;
+width:100%;
+font-size:42px;
+display:none;
+text-shadow:0 0 25px #ff4da6;
+}
+
+/* bintang */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:starMove linear infinite, twinkle 2s ease-in-out infinite;
+}
+
+@keyframes starMove{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+}
+
+/* meteor */
+
+.meteor{
+position:absolute;
+width:3px;
+height:160px;
+background:linear-gradient(white,transparent);
+border-radius:50%;
+transform:rotate(-45deg);
+filter:drop-shadow(0 0 8px white);
+animation:meteorMove linear forwards;
+}
+
+@keyframes meteorMove{
+0%{transform:translate(-300px,-300px) rotate(-45deg);opacity:1;}
+100%{transform:translate(140vw,140vh) rotate(-45deg);opacity:0;}
+}
+
+/* foto */
+
+.photo{
+position:absolute;
+width:120px;
+border-radius:20px;
+box-shadow:0 0 25px white;
+animation:photoRise linear forwards;
+}
+
+@keyframes photoRise{
+0%{transform:translateY(120vh) scale(.6);opacity:0;}
+20%{opacity:1;}
+80%{opacity:1;}
+100%{transform:translateY(-120vh) scale(1);opacity:0;}
+}
+
+/* hati */
+
+.heart{
+position:absolute;
+font-size:22px;
+color:#ff4da6;
+animation:heartMove linear infinite;
+}
+
+@keyframes heartMove{
+0%{transform:translateY(110vh);opacity:0;}
+30%{opacity:1;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* emoji gemas */
+
+.cute{
+position:absolute;
+font-size:28px;
+animation:cuteMove 8s linear forwards;
+}
+
+@keyframes cuteMove{
+0%{transform:translateY(110vh) scale(.5);opacity:0;}
+30%{opacity:1;}
+100%{transform:translateY(-110vh) scale(1.2);opacity:0;}
+}
+
+/* pesan cinta */
+
+.loveText{
+position:absolute;
+font-size:20px;
+color:pink;
+text-shadow:0 0 10px pink;
+animation:textPop 4s linear forwards;
+}
+
+@keyframes textPop{
+0%{transform:scale(.5);opacity:0;}
+50%{opacity:1;}
+100%{transform:scale(1.5);opacity:0;}
+}
+
+/* balon */
+
+.balloon{
+position:absolute;
+font-size:30px;
+animation:balloonUp 10s linear forwards;
+}
+
+@keyframes balloonUp{
+0%{transform:translateY(110vh);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* sakura */
+
+.sakura{
+position:absolute;
+font-size:20px;
+animation:sakuraFall 8s linear forwards;
+}
+
+@keyframes sakuraFall{
+0%{transform:translateY(-10vh) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* kucing */
+
+.cat{
+position:absolute;
+font-size:28px;
+animation:catWalk 6s linear forwards;
+}
+
+@keyframes catWalk{
+0%{transform:translateX(-20vw);}
+100%{transform:translateX(120vw);}
+}
+
+</style>
+</head>
+
+<body>
+
+<button id="start">dii bukaa yaaa beee❤️</button>
+
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<h1 id="text">
+Only For U ❤️ <br>
+Ranti Septiani Rahayu
+</h1>
+
+<script>
+
+let start=document.getElementById("start");
+let music=document.getElementById("music");
+let text=document.getElementById("text");
+
+start.onclick=function(){
+
+start.style.display="none";
+text.style.display="block";
+music.play();
+
+/* FOTO */
+
+let photos=[
+"foto1.jpg",
+"foto2.jpg",
+"foto3.jpg",
+"foto4.jpg",
+"foto5.jpg"
+];
+
+setInterval(function(){
+
+let img=document.createElement("img");
+
+img.src=photos[Math.floor(Math.random()*photos.length)];
+
+img.className="photo";
+
+img.style.left=Math.random()*85+"vw";
+
+img.style.animationDuration=(12+Math.random()*6)+"s";
+
+document.body.appendChild(img);
+
+setTimeout(()=>{img.remove()},20000)
+
+},1200);
+
+/* BINTANG */
+
+for(let i=0;i<300;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+star.style.animationDuration=(20+Math.random()*30)+"s";
+
+document.body.appendChild(star);
+
+}
+
+/* METEOR */
+
+setInterval(()=>{
+
+let meteor=document.createElement("div");
+
+meteor.className="meteor";
+
+meteor.style.left=Math.random()*100+"vw";
+
+meteor.style.animationDuration=(2+Math.random()*1)+"s";
+
+document.body.appendChild(meteor);
+
+setTimeout(()=>{meteor.remove()},3000)
+
+},2000)
+
+/* HATI */
+
+for(let i=0;i<35;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(6+Math.random()*6)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+/* EMOJI GEMAS */
+
+let cuteEmoji=["🥰","😘","😍","💖","💗","💞"];
+
+setInterval(()=>{
+
+let cute=document.createElement("div");
+
+cute.className="cute";
+
+cute.innerHTML=cuteEmoji[Math.floor(Math.random()*cuteEmoji.length)];
+
+cute.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(cute);
+
+setTimeout(()=>{cute.remove()},8000)
+
+},3000)
+
+/* PESAN CINTA */
+
+let loveWords=[" woppyuuu bebeee❤️"," gemayshhnyaa afiddd🥰","bestt experiencee 💕"," alwayss beautifull babeee 💗"];
+
+setInterval(()=>{
+
+let txt=document.createElement("div");
+
+txt.className="loveText";
+
+txt.innerHTML=loveWords[Math.floor(Math.random()*loveWords.length)];
+
+txt.style.left=Math.random()*80+"vw";
+txt.style.top=Math.random()*60+"vh";
+
+document.body.appendChild(txt);
+
+setTimeout(()=>{txt.remove()},4000)
+
+},5000)
+
+/* BALON */
+
+setInterval(()=>{
+
+let balloon=document.createElement("div");
+
+balloon.className="balloon";
+
+balloon.innerHTML="🎈";
+
+balloon.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(balloon);
+
+setTimeout(()=>{balloon.remove()},10000)
+
+},4000)
+
+/* SAKURA */
+
+setInterval(()=>{
+
+let sakura=document.createElement("div");
+
+sakura.className="sakura";
+
+sakura.innerHTML="🌸";
+
+sakura.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(sakura);
+
+setTimeout(()=>{sakura.remove()},8000)
+
+},2000)
+
+/* KUCING */
+
+setInterval(()=>{
+
+let cat=document.createElement("div");
+
+cat.className="cat";
+
+cat.innerHTML="🐱";
+
+cat.style.top=Math.random()*80+"vh";
+
+document.body.appendChild(cat);
+
+setTimeout(()=>{cat.remove()},6000)
+
+},7000)
+
+/* KLIK LAYAR KELUAR HATI */
+
+document.onclick=function(e){
+
+for(let i=0;i<8;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=e.clientX+"px";
+
+heart.style.top=e.clientY+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},4000)
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
